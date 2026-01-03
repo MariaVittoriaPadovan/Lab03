@@ -1,12 +1,12 @@
 class Automobile:
-    def __init__(self, codice, marca, modello, anno, numPosti):
+    def __init__(self, codice, marca, modello, anno, posti, disponibile=True):
         self.codice=codice
         self.marca=marca
         self.modello=modello
         self.anno=anno
-        self.numPosti=numPosti
+        self.posti=posti
 
-        self.noleggiata= False #serve per capire se l'auto è gia stata noleggiata o no, all'inizio è libera
+        self.disponibile=disponibile #per gestire il noleggio dell'automobile
 
     @property
     def anno(self):
@@ -28,11 +28,14 @@ class Automobile:
         else:
             self._numPosti = numPosti
 
-    def __str__(self):
-        if self.noleggiata:
-            stato="Noleggiata"
-        else:
+    def __str__(self): #definisco la stampa
+        stato= "Disponibile" if self.disponibile else "Noleggiata"
+        '''
+        è la stessa cosa che scrivere
+        if self.disponibile:
             stato="Libera"
-
-        return f"{self.codice}: {self.marca}, {self.modello}, {self.anno}, {self.numPosti} posti - {stato} -"
+        else:
+            stato="Noleggiata"
+        '''
+        return f"{self.codice}| {self.marca} {self.modello} {self.anno}| {self.numPosti} posti - {stato} -"
 
